@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>DepEd Requirements Checklist | Division Memo No. 424, s. 2026</title>
+    <!-- Google Fonts + Font Awesome 6 (Free) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f9 0%, #e0e8f0 100%);
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1rem;
+            color: #1e2a3e;
+        }
+
+        /* main card container */
+        .checklist-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* header / memo area */
+        .memo-header {
+            background: #0f3b2c;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,255,240,0.08) 2%, transparent 2.5%);
+            background-size: 24px 24px;
+            padding: 1.8rem 2rem;
+            color: white;
+        }
+
+        .deped-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .logo-text {
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+        }
+
+        .logo-text small {
+            font-size: 0.7rem;
+            font-weight: 400;
+            opacity: 0.85;
+            display: block;
+        }
+
+        .memo-ref {
+            text-align: right;
+            font-family: monospace;
+            background: rgba(255,255,245,0.12);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            backdrop-filter: blur(2px);
+        }
+
+        .title-section h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .title-section h1 span {
+            font-weight: 500;
+            background: rgba(255,215,140,0.25);
+            padding: 0.1rem 0.4rem;
+            border-radius: 12px;
+        }
+
+        .title-section .sub {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-top: 0.6rem;
+            border-left: 3px solid #f7b05e;
+            padding-left: 0.75rem;
+        }
+
+        /* progress panel */
+        .progress-panel {
+            background: #f9fafc;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #e9edf2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .counter-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            padding: 0.4rem 1rem 0.4rem 1.2rem;
+            border-radius: 60px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+        }
+
+        .counter-info i {
+            font-size: 1.3rem;
+            color: #2c7a5e;
+        }
+
+        .counter-info .count {
+            font-weight: 800;
+            font-size: 1.4rem;
+            margin-right: 0.2rem;
+            color: #0f3b2c;
+        }
+
+        .progress-bar-wrapper {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .progress-bg {
+            background: #e2e8f0;
+            border-radius: 30px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #2c7a5e, #50b38b);
+            width: 0%;
+            height: 100%;
+            border-radius: 30px;
+            transition: width 0.25s ease;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .btn-sm {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 0.45rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1e293b;
+        }
+
+        .btn-sm:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary-outline {
+            background: #eef2ff;
+            border-color: #cbdff2;
+            color: #14532d;
+        }
+
+        /* checklist items */
+        .checklist-items {
+            padding: 1rem 1.8rem 2rem 1.8rem;
+        }
+
+        .requirement-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0.5rem 1rem 0rem;
+            border-bottom: 1px solid #edf2f7;
+            transition: background 0.2s;
+            align-items: flex-start;
+        }
+
+        .requirement-item:hover {
+            background: #fefef7;
+            border-radius: 20px;
+            padding-left: 0.8rem;
+            margin-left: -0.8rem;
+            padding-right: 0.8rem;
+        }
+
+        .check-col {
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+
+        .check-col input {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: #2c7a5e;
+            transform: scale(1);
+            transition: transform 0.1s;
+        }
+
+        .check-col input:hover {
+            transform: scale(1.05);
+        }
+
+        .req-content {
+            flex: 1;
+        }
+
+        .req-title {
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.6rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .req-letter {
+            background: #eef2f0;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #1e4a3b;
+            letter-spacing: 0.3px;
+        }
+
+        .req-title-text {
+            color: #0f2b22;
+        }
+
+        .req-desc {
+            font-size: 0.85rem;
+            color: #3b4e5e;
+            line-height: 1.45;
+            margin-top: 4px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .req-desc i {
+            color: #7c8b9c;
+            font-size: 0.7rem;
+            width: 18px;
+        }
+
+        .badge-note {
+            background: #fef3e2;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            color: #b45309;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+        }
+
+        .principal-badge {
+            background: #e0e7ff;
+            color: #1e3a8a;
+        }
+
+        .tooltip-icon {
+            color: #6c8d9c;
+            font-size: 0.75rem;
+            cursor: help;
+            margin-left: 0.3rem;
+        }
+
+        footer {
+            background: #f8fafd;
+            padding: 1rem 2rem;
+            border-top: 1px solid #e9edf2;
+            font-size: 0.7rem;
+            text-align: center;
+            color: #5b6e8c;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 680px) {
+            .checklist-container {
+                border-radius: 1.5rem;
+            }
+            .memo-header {
+                padding: 1.2rem;
+            }
+            .title-section h1 {
+                font-size: 1.4rem;
+            }
+            .checklist-items {
+                padding: 1rem;
+            }
+            .progress-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .action-buttons {
+                justify-content: flex-end;
+            }
+        }
+
+        .animate-check {
+            transition: all 0.1s;
+        }
+    </style>
+</head>
+<body>
+
+<div class="checklist-container">
+    <div class="memo-header">
+        <div class="deped-badge">
+            <div class="logo-area">
+                <i class="fas fa-landmark logo-icon"></i>
+                <div class="logo-text">
+                    Republic of the Philippines<br>
+                    <small>Department of Education • Region IX, Zamboanga Peninsula</small>
+                    <small>Schools Division of Zamboanga del Sur</small>
+                </div>
+            </div>
+            <div class="memo-ref">
+                <i class="far fa-file-alt"></i> DM No. 424, s. 2026<br>
+                <span style="font-size:0.7rem;">OSDS-AIM-PER-2026-037</span>
+            </div>
+        </div>
+        <div class="title-section">
+            <h1>📋 Attachment A <span>• Requirements Checklist</span></h1>
+            <div class="sub"><i class="fas fa-check-circle"></i> Application for Position • Complete documentary requirements (based on DepEd Order No. 24, s. 2025)</div>
+        </div>
+    </div>
+
+    <div class="progress-panel">
+        <div class="counter-info">
+            <i class="fas fa-clipboard-list"></i>
+            <span><span class="count" id="checkedCount">0</span> / <span id="totalCount">14</span> completed</span>
+        </div>
+        <div class="progress-bar-wrapper">
+            <div class="progress-bg">
+                <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <button class="btn-sm" id="selectAllBtn"><i class="fas fa-check-double"></i> Select all</button>
+            <button class="btn-sm btn-primary-outline" id="clearAllBtn"><i class="fas fa-eraser"></i> Clear all</button>
+        </div>
+    </div>
+
+    <div class="checklist-items" id="checklistRoot">
+        <!-- dynamic checklist injected via JS for clean structure & maintainability -->
+    </div>
+
+    <footer>
+        <span><i class="far fa-sticky-note"></i> Omnibus Sworn Statement (Annex C-2) required for authenticity & Data Privacy</span>
+        <span><i class="fas fa-percent"></i> Performance rating must be at least Very Satisfactory (per DO 24, s. 2025)</span>
+    </footer>
+</div>
+
+<script>
+    // ----------------------------------------------
+    // REQUIREMENTS DATA (exactly derived from Division Memo Attachment A)
+    // ----------------------------------------------
+    const requirementsData = [
+        {
+            letter: "a",
+            title: "Letter of intent addressed to the SDS",
+            description: "Includes Statement of Purpose / Expression of interest & position applied for.",
+            detailsNote: "Indicate specific position and purpose"
+        },
+        {
+            letter: "b",
+            title: "Duly accomplished PDS (CS Form 212, Rev. 2025)",
+            description: "With Work Experience Sheet. (Civil Service Form 212 revised 2025)"
+        },
+        {
+            letter: "c",
+            title: "Valid & updated PRC License / ID",
+            description: "Photocopy of valid PRC identification and professional license."
+        },
+        {
+            letter: "d",
+            title: "Certificate of Competency Level",
+            description: "Issued by authorized body (if applicable).",
+            optionalTag: "if applicable"
+        },
+        {
+            letter: "e",
+            title: "Scholastic / Academic Record",
+            description: "Special Orders, Transcript of Records (TOR), Diploma, graduate/post-graduate units/degrees (if available)."
+        },
+        {
+            letter: "f",
+            title: "Duly signed Service Record",
+            description: "Photocopy of updated and signed Service Record."
+        },
+        {
+            letter: "g",
+            title: "Latest Appointment",
+            description: "Photocopy of latest appointment or designation."
+        },
+        {
+            letter: "h",
+            title: "NEAP-accredited / relevant training certificates",
+            description: "Professional development programs, NEAP-accredited courses, specialized trainings."
+        },
+        {
+            letter: "i",
+            title: "TESDA NC II & TMC (if applicable)",
+            description: "National Certificate II and Trainers Methodology Certificate — required for SHS applicants (TVL track only).",
+            optionalTag: "TVL track only"
+        },
+        {
+            letter: "j",
+            title: "Certificate of Performance Rating",
+            description: "Official Certificate of Performance Rating for current/previous assignment."
+        },
+        {
+            letter: "k",
+            title: "Performance Ratings (Very Satisfactory rating)",
+            description: "Photocopy of at most three (3) performance ratings, latest covering 1-year complete period in current position. Minimum rating: Very Satisfactory (per DepEd Order No. 24, s. 2025, Enclosure 2 item 14).",
+            extraNote: "Latest rating must be 1-year complete rating"
+        },
+        {
+            letter: "l",
+            title: "Checklist of Requirements + Omnibus Sworn Statement",
+            description: "Checklist (Annex C-2) with CAV (Certification on Authenticity and Veracity) and Data Privacy Act consent."
+        },
+        {
+            letter: "m",
+            title: "Other HRMPSB documents & portfolio",
+            description: "Portfolio for PPST non-classroom observable indicators, plus other required documents as requested by HRMPSB."
+        },
+        {
+            letter: "n",
+            title: "NQUESH / NASH Certificate",
+            description: "For School Principal applicants only. National Qualifying Examination for School Heads / NASH Certificate.",
+            specialBadge: "Principal applicants"
+        }
+    ];
+
+    const totalItems = requirementsData.length;
+    let checkboxes = []; // store references
+
+    // DOM elements
+    const checklistRoot = document.getElementById("checklistRoot");
+    const checkedCountSpan = document.getElementById("checkedCount");
+    const totalCountSpan = document.getElementById("totalCount");
+    const progressFill = document.getElementById("progressFill");
+    const selectAllBtn = document.getElementById("selectAllBtn");
+    const clearAllBtn = document.getElementById("clearAllBtn");
+
+    totalCountSpan.innerText = totalItems;
+
+    // Helper: update progress and counter
+    function updateProgress() {
+        const checkedBoxes = document.querySelectorAll('.req-checkbox:checked');
+        const checked = checkedBoxes.length;
+        checkedCountSpan.innerText = checked;
+        const percent = (checked / totalItems) * 100;
+        progressFill.style.width = `${percent}%`;
+    }
+
+    // Set event listeners for buttons
+    function bindActions() {
+        selectAllBtn.addEventListener('click', selectAll);
+        clearAllBtn.addEventListener('click', clearAll);
+    }
+
+    const STORAGE_KEY = 'depedChecklistState';
+
+    function saveState() {
+        const state = Array.from(document.querySelectorAll('.req-checkbox')).map(cb => cb.checked);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return [];
+
+        try {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) {
+                return parsed;
+            }
+        } catch (error) {
+            console.warn('Unable to restore checklist state:', error);
+        }
+        return [];
+    }
+
+    function renderChecklist() {
+        const savedState = loadState();
+        checklistRoot.innerHTML = '';
+        requirementsData.forEach((item, idx) => {
+            const reqDiv = document.createElement('div');
+            reqDiv.className = 'requirement-item';
+
+            const checkCol = document.createElement('div');
+            checkCol.className = 'check-col';
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.id = `req_${item.letter}_${idx}`;
+            checkbox.classList.add('req-checkbox');
+            checkbox.checked = !!savedState[idx];
+            checkbox.addEventListener('change', () => {
+                updateProgress();
+                saveState();
+            });
+            checkCol.appendChild(checkbox);
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'req-content';
+
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'req-title';
+            const letterSpan = document.createElement('span');
+            letterSpan.className = 'req-letter';
+            letterSpan.innerText = item.letter.toUpperCase();
+            const titleTextSpan = document.createElement('span');
+            titleTextSpan.className = 'req-title-text';
+            titleTextSpan.innerText = item.title;
+            titleDiv.appendChild(letterSpan);
+            titleDiv.appendChild(titleTextSpan);
+
+            if (item.specialBadge) {
+                const badge = document.createElement('span');
+                badge.className = 'badge-note principal-badge';
+                badge.innerHTML = `<i class="fas fa-user-graduate"></i> ${item.specialBadge}`;
+                titleDiv.appendChild(badge);
+            }
+            if (item.optionalTag && !item.specialBadge) {
+                const optBadge = document.createElement('span');
+                optBadge.className = 'badge-note';
+                optBadge.innerHTML = `<i class="far fa-question-circle"></i> ${item.optionalTag}`;
+                titleDiv.appendChild(optBadge);
+            }
+
+            const descDiv = document.createElement('div');
+            descDiv.className = 'req-desc';
+            const descIcon = document.createElement('i');
+            descIcon.className = 'fas fa-caret-right';
+            descDiv.appendChild(descIcon);
+            const descText = document.createTextNode(` ${item.description}`);
+            descDiv.appendChild(descText);
+
+            if (item.detailsNote) {
+                const tooltipSpan = document.createElement('span');
+                tooltipSpan.className = 'tooltip-icon';
+                tooltipSpan.innerHTML = '<i class="fas fa-info-circle"></i>';
+                tooltipSpan.title = item.detailsNote;
+                descDiv.appendChild(tooltipSpan);
+            }
+            if (item.extraNote) {
+                const noteSpan = document.createElement('span');
+                noteSpan.className = 'badge-note';
+                noteSpan.style.background = '#e9f0f5';
+                noteSpan.style.fontSize = '0.65rem';
+                noteSpan.innerHTML = `<i class="fas fa-lightbulb"></i> ${item.extraNote}`;
+                descDiv.appendChild(noteSpan);
+            }
+
+            contentDiv.appendChild(titleDiv);
+            contentDiv.appendChild(descDiv);
+            reqDiv.appendChild(checkCol);
+            reqDiv.appendChild(contentDiv);
+            checklistRoot.appendChild(reqDiv);
+        });
+
+        checkboxes = document.querySelectorAll('.req-checkbox');
+        updateProgress();
+    }
+
+    function selectAll() {
+        checkboxes.forEach(cb => {
+            cb.checked = true;
+        });
+        updateProgress();
+        saveState();
+    }
+
+    function clearAll() {
+        checkboxes.forEach(cb => {
+            cb.checked = false;
+        });
+        updateProgress();
+        saveState();
+    }
+
+    // Initialize everything
+    function init() {
+        renderChecklist();
+        bindActions();
+        checkboxes = document.querySelectorAll('.req-checkbox');
+        updateProgress();
+    }
+
+    init();
+</script>
+</body>
+</html>
